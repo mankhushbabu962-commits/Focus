@@ -15,6 +15,7 @@ jobs:
           ZIP_FILE=$(find . -maxdepth 1 -type f -name "*.zip" | head -n 1)
           mv -- "$ZIP_FILE" project.zip
           unzip -o project.zip
+          sed -i 's/isMinifyEnabled = false/minifyEnabled false/g' app/build.gradle
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
